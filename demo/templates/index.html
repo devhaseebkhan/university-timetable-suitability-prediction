@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIC380 — Intelligent Timetable AI</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+
+<style>
+:root {
+  --paper: #faf9f6;
+  --white: #ffffff;
+  --ink: #24251f;
+  --muted: #85847b;
+  --line: #e9e6df;
+  --gold: #ad8b56;
+  --gold-light: #f3eee4;
+  --green: #367b60;
+  --green-bg: #edf5ef;
+  --red: #a94d4d;
+  --red-bg: #f9eeee;
+  --shadow: 0 12px 40px rgba(45,40,30,.045);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select { font: inherit; }
+
+button { cursor: pointer; }
+
+.topbar {
+  height: 76px;
+  padding: 0 6%;
+  background: rgba(250,249,246,.94);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(14px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.brand-mark {
+  width: 35px;
+  height: 35px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+}
+
+.brand-name {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.brand-sub {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 3px;
+  letter-spacing: 1px;
+}
+
+.top-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--green);
+  letter-spacing: .4px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  background: #60a17c;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #e6f0e8;
+}
+
+.container {
+  max-width: 1190px;
+  margin: auto;
+  padding: 66px 25px 90px;
+}
+
+.hero {
+  max-width: 720px;
+  margin-bottom: 45px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.3px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(38px, 5vw, 57px);
+  line-height: 1.12;
+  letter-spacing: -1.6px;
+  margin: 17px 0;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 620px;
+}
+
+.hero-rule {
+  width: 55px;
+  height: 2px;
+  background: var(--gold);
+  margin-top: 26px;
+}
+
+.workflow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--line);
+  background: var(--white);
+  margin-bottom: 30px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.workflow-item {
+  padding: 19px 23px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.workflow-item + .workflow-item {
+  border-left: 1px solid var(--line);
+}
+
+.workflow-number {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: 23px;
+}
+
+.workflow-title {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.workflow-desc {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  box-shadow: var(--shadow);
+}
+
+.panel-head {
+  padding: 25px 27px 20px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.panel-head h2 {
+  font-size: 21px;
+  margin: 0;
+}
+
+.panel-head p {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 7px 0 0;
+}
+
+.step-tag {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--gold);
+  border: 1px solid #e9dfcd;
+  background: #fcfaf6;
+  padding: 7px 10px;
+  border-radius: 30px;
+  white-space: nowrap;
+}
+
+.form-body { padding: 25px 27px 28px; }
+
+.section-label {
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin: 0 0 17px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 21px 17px;
+}
+
+.field { min-width: 0; }
+
+.field-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.help {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid #d8d2c6;
+  color: #9b8c72;
+  font-size: 10px;
+  cursor: help;
+  flex-shrink: 0;
+}
+
+.help-text {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  z-index: 20;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(5px);
+  width: 220px;
+  padding: 12px 13px;
+  background: #292a25;
+  color: white;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+  transition: .2s;
+  pointer-events: none;
+  box-shadow: 0 8px 25px rgba(0,0,0,.14);
+}
+
+.help:hover .help-text,
+.help:focus .help-text {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+input, select {
+  width: 100%;
+  height: 45px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  outline: none;
+  color: var(--ink);
+  background: #fdfdfc;
+  font-size: 13px;
+  transition: border .2s, box-shadow .2s, background .2s;
+}
+
+input:focus, select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(173,139,86,.1);
+  background: white;
+}
+
+.field-hint {
+  font-size: 10px;
+  color: #aaa69c;
+  margin-top: 7px;
+  line-height: 1.5;
+}
+
+.full { grid-column: 1 / -1; }
+
+.feature-note {
+  background: #faf8f3;
+  border: 1px solid #eee8dc;
+  border-radius: 8px;
+  padding: 13px 15px;
+  color: #777267;
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 22px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 23px;
+}
+
+.primary-btn {
+  flex: 1;
+  height: 49px;
+  border: 0;
+  border-radius: 7px;
+  background: #272923;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background .25s, transform .25s;
+}
+
+.primary-btn:hover {
+  background: #47483e;
+  transform: translateY(-2px);
+}
+
+.primary-btn:disabled {
+  opacity: .55;
+  cursor: wait;
+  transform: none;
+}
+
+.secondary-btn {
+  padding: 0 17px;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 7px;
+  font-size: 11px;
+  color: #777267;
+}
+
+.result-panel { min-height: 510px; }
+
+.result-content { padding: 28px; }
+
+.empty-state {
+  min-height: 370px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+}
+
+.empty-icon {
+  width: 66px;
+  height: 66px;
+  border: 1px solid #e9dfcd;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: 30px;
+  margin-bottom: 22px;
+}
+
+.empty-state h3 { font-size: 23px; margin: 0 0 10px; }
+.empty-state p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 270px;
+}
+
+.result-label {
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.prediction {
+  display: inline-flex;
+  padding: 9px 14px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 13px 0 24px;
+}
+
+.prediction.suitable { background: var(--green-bg); color: var(--green); }
+.prediction.unsuitable { background: var(--red-bg); color: var(--red); }
+
+.prob-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 51px;
+  letter-spacing: -1px;
+  margin: 7px 0;
+}
+
+.prob-caption { color: var(--muted); font-size: 11px; }
+
+.progress {
+  height: 7px;
+  border-radius: 20px;
+  background: #eeece7;
+  overflow: hidden;
+  margin: 18px 0 9px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--gold);
+  border-radius: 20px;
+}
+
+.prob-row {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.result-description {
+  padding: 16px;
+  background: #faf9f6;
+  border-radius: 8px;
+  margin-top: 25px;
+  font-size: 11px;
+  line-height: 1.8;
+  color: #716f66;
+}
+
+.result-meta {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-top: 23px;
+}
+
+.meta-value { font-size: 14px; font-weight: 700; margin-top: 6px; }
+
+.extra-panel { margin-top: 24px; }
+
+.extra-body { padding: 24px 27px; }
+
+.extra-body p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.shap-row {
+  display: grid;
+  grid-template-columns: 120px 1fr 85px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0eee9;
+  font-size: 10px;
+}
+
+.shap-name { font-weight: 600; }
+
+.shap-track {
+  height: 5px;
+  background: #f0eee9;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.shap-fill { height: 100%; border-radius: 20px; }
+.shap-fill.positive { background: #579b79; }
+.shap-fill.negative { background: #c77b70; }
+
+.shap-value { text-align: right; font-variant-numeric: tabular-nums; }
+
+.explanation-legend {
+  display: flex;
+  gap: 18px;
+  margin: 16px 0 0;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+#error {
+  color: var(--red);
+  font-size: 11px;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  text-align: center;
+  padding: 27px 15px;
+  color: #a09b90;
+  font-size: 10px;
+  letter-spacing: .7px;
+}
+
+@media(max-width:850px) {
+  .layout { grid-template-columns: 1fr; }
+  .container { padding-top: 42px; }
+}
+
+@media(max-width:570px) {
+  .topbar { padding: 0 18px; }
+  .container { padding: 35px 13px 55px; }
+  .fields { grid-template-columns: 1fr; }
+  .workflow { grid-template-columns: 1fr; }
+  .workflow-item + .workflow-item {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .panel-head, .form-body, .result-content, .extra-body {
+    padding-left: 19px;
+    padding-right: 19px;
+  }
+  .shap-row { grid-template-columns: 90px 1fr 70px; gap: 8px; }
+  h1 { font-size: 39px; }
+  .actions { flex-direction: column; }
+  .primary-btn, .secondary-btn { height: 45px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto !important; }
+}
+
+/* Administrator-friendly timetable summary */
+.admin-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 20px;
+    margin-top: 14px;
+}
+
+.admin-detail-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: rgba(128, 128, 128, 0.07);
+}
+
+.admin-detail-row span {
+    font-size: 12px;
+    opacity: .72;
+}
+
+.admin-detail-row strong {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.admin-note {
+    margin-top: 14px;
+    font-size: 12px;
+    line-height: 1.6;
+    opacity: .72;
+}
+
+@media (max-width: 600px) {
+    .admin-details-grid {
+        grid-template-columns: 1fr;
+    } 
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">A</div>
+    <div>
+      <div class="brand-name">AIC380 / INTELLIGENCE</div>
+      <div class="brand-sub">UNIVERSITY TIMETABLING RESEARCH</div>
+    </div>
+  </div>
+  <div class="top-status">
+    <span class="status-dot"></span>
+    MODEL INTERFACE
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="eyebrow">ASSIGNMENT 04 · DEEP LEARNING</div>
+    <h1>Intelligence for a<br>better timetable.</h1>
+    <p>
+      Explore how a trained neural network evaluates a proposed class
+      and time-slot assignment. Configure a candidate, run the model,
+      and discover which input features influenced its prediction.
+    </p>
+    <div class="hero-rule"></div>
+  </section>
+
+  <section class="workflow">
+    <div class="workflow-item">
+      <div class="workflow-number">01</div>
+      <div>
+        <div class="workflow-title">Configure</div>
+        <div class="workflow-desc">Define a candidate placement</div>
+      </div>
+    </div>
+    <div class="workflow-item">
+      <div class="workflow-number">02</div>
+      <div>
+        <div class="workflow-title">Evaluate</div>
+        <div class="workflow-desc">Run the trained neural network</div>
+      </div>
+    </div>
+    <div class="workflow-item">
+      <div class="workflow-number">03</div>
+      <div>
+        <div class="workflow-title">Understand</div>
+        <div class="workflow-desc">Explore prediction explanations</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="layout">
+
+    <section class="panel input-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Candidate configuration</h2>
+          <p>Provide the features for one proposed placement.</p>
+        </div>
+        <span class="step-tag">INPUT / 13 FEATURES</span>
+      </div>
+
+      <div class="form-body">
+        
+<form id="predictionForm">
+
+  <div class="section-label">01 — Academic information</div>
+
+  <div class="fields">
+    <div class="field full">
+      <label class="field-label" for="instanceSelect">University dataset</label>
+      <select id="instanceSelect" required>
+        <option value="">Loading dataset instances...</option>
+      </select>
+      <div class="field-hint">Select the university scheduling dataset.</div>
+    </div>
+
+    <div class="field full">
+      <label class="field-label" for="courseSelect">Course</label>
+      <select id="courseSelect" required disabled>
+        <option value="">Select an instance first</option>
+      </select>
+      <div class="field-hint">Choose the course you want to schedule.</div>
+    </div>
+
+    <div class="field full">
+      <label class="field-label" for="classSelect">Class</label>
+      <select id="classSelect" required disabled>
+        <option value="">Select a course first</option>
+      </select>
+      <div class="field-hint">Choose the class section you want to evaluate.</div>
+    </div>
+  </div>
+
+  <div class="section-label" style="margin-top:30px">
+    02 — Classroom and schedule
+  </div>
+
+  <div class="fields">
+    <div class="field full">
+      <label class="field-label" for="roomSelect">Classroom</label>
+      <select id="roomSelect" required disabled>
+        <option value="">Select a class first</option>
+      </select>
+      <div class="field-hint">Choose an available classroom. Seating capacity is shown automatically.</div>
+    </div>
+
+    <div class="field full">
+      <label class="field-label" for="timeSelect">Class schedule</label>
+      <select id="timeSelect" required disabled>
+        <option value="">Select a class first</option>
+      </select>
+      <div class="field-hint">Choose one of the schedules available for this class.</div>
+    </div>
+  </div>
+
+  <div class="feature-note" id="selectionDetails">
+    <strong>Your timetable selection</strong>
+    <p>Select an instance, course and class to load the real room and time options.</p>
+  </div>
+
+  <div class="feature-note">
+    <strong>Automatic timetable analysis</strong><br>
+    The system automatically reads the selected classroom and
+    schedule information, prepares the required machine-learning
+    inputs, and evaluates the candidate. You do not need to enter
+    technical model values.
+  </div>
+
+  <div class="actions">
+    <button type="submit" id="predictButton" class="primary-btn" disabled>
+      Evaluate timetable suitability &nbsp; →
+    </button>
+    <button type="button" id="exampleButton" class="secondary-btn">
+      Load demonstration example
+    </button>
+  </div>
+
+  <div id="error" role="alert"></div>
+
+</form>
+
+      </div>
+    </section>
+
+    <section class="panel result-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Model assessment</h2>
+          <p>Prediction generated by your trained checkpoint.</p>
+        </div>
+        <span class="step-tag">LIVE OUTPUT</span>
+      </div>
+
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">✳</div>
+        <h3>Awaiting a candidate</h3>
+        <p>
+          Configure the scheduling information and run the model.
+          Your prediction will appear here.
+        </p>
+      </div>
+
+      <div id="resultContent" class="result-content" style="display:none">
+
+        <div class="result-label">PREDICTED CLASS</div>
+        <div id="prediction" class="prediction">—</div>
+
+        <div class="result-label">SUITABILITY PROBABILITY</div>
+        <div id="probability" class="prob-number">—</div>
+        <div class="prob-caption">Model-estimated probability of suitability</div>
+
+        <div class="progress">
+          <div id="probabilityBar" class="progress-fill"></div>
+        </div>
+
+        <div class="prob-row">
+          <span>0% · Unsuitable</span>
+          <span>100% · Suitable</span>
+        </div>
+
+        <div class="result-description" id="interpretation"></div>
+
+        <div class="result-meta">
+          <div>
+            <div class="result-label">UNSUITABLE PROBABILITY</div>
+            <div class="meta-value" id="unsuitable">—</div>
+          </div>
+          <div>
+            <div class="result-label">INFERENCE LATENCY</div>
+            <div class="meta-value" id="latency">—</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <section class="panel extra-panel" id="explanationPanel">
+    <div class="panel-head">
+      <div>
+        <h2>Understanding the prediction</h2>
+        <p>Feature-level explanation generated by SHAP.</p>
+      </div>
+      <span class="step-tag">EXPLAINABILITY</span>
+    </div>
+
+    <div class="extra-body">
+      <div id="shapEmpty">
+        <p>
+          Feature contributions will appear after you run a prediction.
+          This helps us inspect how the trained model responds to each input.
+        </p>
+      </div>
+      <div id="shapResults" style="display:none"></div>
+      <div class="explanation-legend">
+        <span><i class="legend-dot" style="background:#579b79"></i>Positive contribution</span>
+        <span><i class="legend-dot" style="background:#c77b70"></i>Negative contribution</span>
+      </div>
+      <p class="field-hint">
+        SHAP values describe contributions relative to the explainer's
+        background reference. They are not causal effects or direct
+        percentage-point changes in probability.
+      </p>
+    </div>
+  </section>
+
+  <section class="panel extra-panel">
+    <div class="extra-body">
+      <div class="eyebrow">ABOUT THIS RESEARCH</div>
+      <h2 style="font-size:25px;margin:12px 0">A learning system for timetable suitability.</h2>
+      <p>
+        The proposed Dual-Branch Attention Residual Network learns patterns
+        from engineered candidate-placement features. It was evaluated
+        alongside Standard MLP, Residual MLP, 1D-CNN and TabNet.
+      </p>
+      <p>
+        <strong>Research scope:</strong> The output predicts suitability
+        according to the two implemented conflict categories used in
+        dataset labeling: same-room temporal overlap and required
+        SameAttendees overlap. It does not establish complete global
+        timetable feasibility.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  COMSATS UNIVERSITY &nbsp; · &nbsp; AIC380 &nbsp; · &nbsp;
+  DEEP LEARNING RESEARCH DEMONSTRATION
+</footer>
+
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+
+  const form = $("predictionForm");
+  const button = $("predictButton");
+
+  const instanceSelect = $("instanceSelect");
+  const courseSelect = $("courseSelect");
+  const classSelect = $("classSelect");
+  const roomSelect = $("roomSelect");
+  const timeSelect = $("timeSelect");
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  let currentOptions = null;
+
+  // ----------------------------------------------------------
+  // Common API helpers
+  // ----------------------------------------------------------
+  async function api(url, options = {}) {
+    const response = await fetch(url, options);
+    const text = await response.text();
+
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch {
+      throw new Error(
+        `Invalid API response (${response.status}): ${text.slice(0, 250)}`
+      );
+    }
+
+    if (!response.ok || data.success === false) {
+      throw new Error(data.error || `Request failed (${response.status})`);
+    }
+
+    return data;
+  }
+
+  function setOptions(select, items, placeholder, getValue, getLabel) {
+    select.replaceChildren();
+
+    const first = document.createElement("option");
+    first.value = "";
+    first.textContent = placeholder;
+    select.appendChild(first);
+
+    for (const item of items) {
+      const option = document.createElement("option");
+      option.value = String(getValue(item));
+      option.textContent = String(getLabel(item));
+      select.appendChild(option);
+    }
+
+    select.disabled = items.length === 0;
+  }
+
+  function resetSelect(select, message) {
+    select.replaceChildren();
+    const option = document.createElement("option");
+    option.value = "";
+    option.textContent = message;
+    select.appendChild(option);
+    select.disabled = true;
+  }
+
+  function escapeText(value) {
+    return String(value ?? "—");
+  }
+
+  function setError(message = "") {
+    $("error").textContent = message;
+  }
+
+  // ----------------------------------------------------------
+  // Initial animation
+  // ----------------------------------------------------------
+  function animateIn() {
+    if (typeof gsap === "undefined" || reducedMotion) return;
+
+    gsap.from(".topbar", {
+      y: -15, opacity: 0, duration: .7, ease: "power3.out"
+    });
+
+    gsap.from(".hero > *", {
+      y: 22, opacity: 0, duration: .8,
+      stagger: .12, delay: .1, ease: "power3.out"
+    });
+
+    gsap.from(".workflow-item", {
+      y: 15, opacity: 0, duration: .65,
+      stagger: .1, delay: .35, ease: "power3.out"
+    });
+
+    gsap.from(".panel", {
+      y: 15, opacity: 0, duration: .65,
+      stagger: .1, delay: .5, ease: "power3.out"
+    });
+  }
+
+  animateIn();
+
+  document.querySelectorAll(".primary-btn,.secondary-btn").forEach(btn => {
+    btn.addEventListener("mouseenter", () => {
+      if (typeof gsap !== "undefined" && !reducedMotion) {
+        gsap.to(btn, { y: -2, duration: .2 });
+      }
+    });
+
+    btn.addEventListener("mouseleave", () => {
+      if (typeof gsap !== "undefined" && !reducedMotion) {
+        gsap.to(btn, { y: 0, duration: .2 });
+      }
+    });
+  });
+
+
+  // ----------------------------------------------------------
+  // Administrator-friendly schedule formatting
+  // ----------------------------------------------------------
+  function countSelected(pattern) {
+    return String(pattern || "")
+      .split("")
+      .filter(value => value === "1").length;
+  }
+
+  function formatDays(pattern) {
+    const count = countSelected(pattern);
+
+    if (!count) return "Day information unavailable";
+
+    return `${count} selected day${count === 1 ? "" : "s"} per week`;
+  }
+
+  function formatWeeks(pattern) {
+    const count = countSelected(pattern);
+
+    if (!count) return "Week information unavailable";
+
+    return `${count} active week${count === 1 ? "" : "s"}`;
+  }
+
+  function selectedCourseLabel() {
+    return courseSelect.selectedOptions[0]?.textContent || "—";
+  }
+
+  function selectedClassLabel() {
+    return classSelect.selectedOptions[0]?.textContent || "—";
+  }
+
+  function selectedRoomLabel() {
+    return roomSelect.selectedOptions[0]?.textContent || "—";
+  }
+
+  function selectedScheduleLabel() {
+    return timeSelect.selectedOptions[0]?.textContent || "—";
+  }
+
+  // ----------------------------------------------------------
+  // 1. Load dataset instances
+  // ----------------------------------------------------------
+  async function loadInstances() {
+    try {
+      const data = await api("/api/instances");
+      const items = data.instances || [];
+
+      setOptions(
+        instanceSelect,
+        items,
+        "Choose a dataset instance",
+        x => x.instance_id,
+        x => x.label || x.name || x.instance_name || x.instance_id
+      );
+
+      if (!items.length) {
+        throw new Error("No dataset instances were returned.");
+      }
+
+      if (items.length === 1) {
+        instanceSelect.selectedIndex = 1;
+        await loadCourses();
+      }
+    } catch (error) {
+      setError("Could not load dataset instances: " + error.message);
+      resetSelect(instanceSelect, "Could not load instances");
+    }
+  }
+
+  // ----------------------------------------------------------
+  // 2. Load courses for selected instance
+  // ----------------------------------------------------------
+  async function loadCourses() {
+    const instance = instanceSelect.value;
+
+    resetSelect(courseSelect, "Loading courses...");
+    resetSelect(classSelect, "Select a course first");
+    resetSelect(roomSelect, "Select a class first");
+    resetSelect(timeSelect, "Select a class first");
+
+    currentOptions = null;
+    button.disabled = true;
+    $("selectionDetails").innerHTML =
+      "<strong>Your timetable selection</strong><p>Loading courses...</p>";
+
+    if (!instance) {
+      resetSelect(courseSelect, "Select an instance first");
+      return;
+    }
+
+    const params = new URLSearchParams({ instance });
+
+    const data = await api(
+      "/api/catalog/courses?" + params.toString()
+    );
+
+    const items = data.courses || [];
+
+    setOptions(
+      courseSelect,
+      items,
+      "Choose a course",
+      x => x.course_id,
+      x => x.course_name
+        ? `${x.course_id} — ${x.course_name}`
+        : `Course ${x.course_id}`
+    );
+
+    if (!items.length) {
+      resetSelect(courseSelect, "No courses available");
+    }
+  }
+
+  // ----------------------------------------------------------
+  // 3. Load classes for selected course
+  // ----------------------------------------------------------
+  async function loadClasses() {
+    const instance = instanceSelect.value;
+    const course = courseSelect.value;
+
+    resetSelect(classSelect, "Loading classes...");
+    resetSelect(roomSelect, "Select a class first");
+    resetSelect(timeSelect, "Select a class first");
+
+    currentOptions = null;
+    button.disabled = true;
+
+    if (!instance || !course) {
+      resetSelect(classSelect, "Select a course first");
+      return;
+    }
+
+    const params = new URLSearchParams({ instance, course });
+
+    const data = await api(
+      "/api/catalog/classes?" + params.toString()
+    );
+
+    const items = data.classes || [];
+
+    setOptions(
+      classSelect,
+      items,
+      "Choose a class",
+      x => x.class_id,
+      x => `Class ${x.class_id}`
+    );
+
+    if (!items.length) {
+      resetSelect(classSelect, "No classes available");
+    }
+  }
+
+  // ----------------------------------------------------------
+  // 4. Load actual XML room and time options
+  // ----------------------------------------------------------
+  async function loadClassOptions() {
+    const instance = instanceSelect.value;
+    const course = courseSelect.value;
+    const classId = classSelect.value;
+
+    resetSelect(roomSelect, "Loading rooms...");
+    resetSelect(timeSelect, "Loading time options...");
+
+    currentOptions = null;
+    button.disabled = true;
+
+    if (!instance || !course || !classId) {
+      resetSelect(roomSelect, "Select a class first");
+      resetSelect(timeSelect, "Select a class first");
+      return;
+    }
+
+    const params = new URLSearchParams({
+      instance,
+      course,
+      class: classId
+    });
+
+    const data = await api(
+      "/api/catalog/options?" + params.toString()
+    );
+
+    currentOptions = data;
+
+    const rooms = data.rooms || [];
+    const times = data.times || [];
+
+    setOptions(
+      roomSelect,
+      rooms,
+      "Choose a room",
+      x => x.room_id,
+      x => `Room ${x.room_id} — ${x.room_capacity} seats`
+    );
+
+    setOptions(
+      timeSelect,
+      times,
+      "Choose a time option",
+      x => x.time_option_id,
+      x => `Schedule ${Number(x.time_option_id) + 1} · ${formatDays(x.days_pattern)} · Duration: ${x.duration} dataset units`
+    );
+
+    if (!rooms.length) resetSelect(roomSelect, "No rooms available");
+    if (!times.length) resetSelect(timeSelect, "No time options available");
+
+    updateSelectionDetails();
+    updatePredictButton();
+  }
+
+  // ----------------------------------------------------------
+  // Display selected XML metadata
+  // ----------------------------------------------------------
+  function updateSelectionDetails() {
+    const cls = currentOptions?.class;
+
+    const room = (currentOptions?.rooms || []).find(
+      x => String(x.room_id) === roomSelect.value
+    );
+
+    const time = (currentOptions?.times || []).find(
+      x => String(x.time_option_id) === timeSelect.value
+    );
+
+    const selectedInstance =
+      instanceSelect.selectedOptions[0]?.textContent || "—";
+
+    if (!cls || !room || !time) {
+      $("selectionDetails").innerHTML = `
+        <strong>Your timetable selection</strong>
+        <p>Select a university dataset, course and class.</p>
+        <p>Available classrooms and schedules will appear automatically.</p>
+      `;
+      return;
+    }
+
+    const details = [
+      ["University dataset", selectedInstance],
+      ["Course", selectedCourseLabel()],
+      ["Class", selectedClassLabel()],
+      ["Classroom", `Room ${room.room_id}`],
+      ["Seating capacity", `${room.room_capacity} seats`],
+      ["Maximum class enrollment", `${cls.class_limit} students`],
+      ["Schedule", `Option ${Number(time.time_option_id) + 1}`],
+      ["Days", formatDays(time.days_pattern)],
+      ["Duration", `${time.duration} dataset units`],
+      ["Active weeks", formatWeeks(time.weeks_pattern)]
+    ];
+
+    const rows = details.map(([label, value]) => `
+      <p class="admin-detail-row">
+        <span>${escapeText(label)}</span>
+        <strong>${escapeText(value)}</strong>
+      </p>
+    `);
+
+    $("selectionDetails").innerHTML = `
+      <strong>Your timetable selection</strong>
+      <div class="admin-details-grid">
+        ${rows.join("")}
+      </div>
+      <p class="admin-note">
+        Schedule times and duration units are displayed using the
+        dataset's original values. Clock-time conversion has not
+        been assumed.
+      </p>
+    `;
+  }
+
+  function updatePredictButton() {
+    button.disabled = !(
+      instanceSelect.value &&
+      courseSelect.value &&
+      classSelect.value &&
+      roomSelect.value &&
+      timeSelect.value !== "" &&
+      currentOptions
+    );
+  }
+
+  // ----------------------------------------------------------
+  // Cascading selector events
+  // ----------------------------------------------------------
+  instanceSelect.addEventListener("change", async () => {
+    setError("");
+    try {
+      await loadCourses();
+    } catch (error) {
+      setError(error.message);
+    }
+  });
+
+  courseSelect.addEventListener("change", async () => {
+    setError("");
+    try {
+      await loadClasses();
+    } catch (error) {
+      setError(error.message);
+    }
+  });
+
+  classSelect.addEventListener("change", async () => {
+    setError("");
+    try {
+      await loadClassOptions();
+    } catch (error) {
+      setError(error.message);
+    }
+  });
+
+  roomSelect.addEventListener("change", () => {
+    updateSelectionDetails();
+    updatePredictButton();
+  });
+
+  timeSelect.addEventListener("change", () => {
+    updateSelectionDetails();
+    updatePredictButton();
+  });
+
+  // ----------------------------------------------------------
+  // 5. Render model prediction in existing dashboard
+  // ----------------------------------------------------------
+  function renderPrediction(data) {
+    const probability = Number(data.suitable_probability);
+    const unsuitable = Number(data.unsuitable_probability);
+
+    if (
+      !Number.isFinite(probability) ||
+      probability < 0 || probability > 1 ||
+      !Number.isFinite(unsuitable)
+    ) {
+      throw new Error("The model returned invalid probability values.");
+    }
+
+    const isSuitable = Number(data.prediction) === 1;
+    const percent = probability * 100;
+
+    $("emptyState").style.display = "none";
+    $("resultContent").style.display = "block";
+
+    const prediction = $("prediction");
+    prediction.textContent = data.prediction_label ||
+      (isSuitable ? "Suitable" : "Unsuitable");
+
+    prediction.className = "prediction " +
+      (isSuitable ? "suitable" : "unsuitable");
+
+    $("probability").textContent = percent.toFixed(2) + "%";
+    $("unsuitable").textContent =
+      (unsuitable * 100).toFixed(2) + "%";
+
+    $("latency").textContent =
+      Number.isFinite(Number(data.latency_ms))
+        ? Number(data.latency_ms).toFixed(2) + " ms"
+        : "Not measured";
+
+    $("interpretation").textContent = isSuitable
+      ? "The trained model classified this candidate as Suitable under patterns learned from the training dataset. This prediction does not guarantee complete timetable feasibility."
+      : "The trained model classified this candidate as Unsuitable under patterns learned from the training dataset. Review the selected configuration.";
+
+    const bar = $("probabilityBar");
+
+    if (typeof gsap !== "undefined" && !reducedMotion) {
+      gsap.fromTo(
+        bar,
+        { width: "0%" },
+        { width: percent + "%", duration: 1.1, ease: "power3.out" }
+      );
+
+      gsap.fromTo(
+        "#resultContent",
+        { opacity: 0, y: 15 },
+        { opacity: 1, y: 0, duration: .55, ease: "power2.out" }
+      );
+    } else {
+      bar.style.width = percent + "%";
+    }
+
+    // Display SHAP only if the backend supplies it.
+    const shap = data.feature_shap_values || {};
+    const entries = Object.entries(shap)
+      .map(([name, value]) => [name, Number(value)])
+      .filter(([, value]) => Number.isFinite(value))
+      .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+
+    const shapContainer = $("shapResults");
+    shapContainer.replaceChildren();
+
+    if (entries.length) {
+      const max = Math.max(
+        ...entries.map(x => Math.abs(x[1])),
+        1e-12
+      );
+
+      for (const [name, value] of entries) {
+        const positive = value >= 0;
+
+        const row = document.createElement("div");
+        row.className = "shap-row";
+
+        const label = document.createElement("div");
+        label.className = "shap-name";
+        label.textContent = name;
+
+        const track = document.createElement("div");
+        track.className = "shap-track";
+
+        const fill = document.createElement("div");
+        fill.className = "shap-fill " +
+          (positive ? "positive" : "negative");
+        fill.style.width = (Math.abs(value) / max * 100) + "%";
+
+        track.appendChild(fill);
+
+        const val = document.createElement("div");
+        val.className = "shap-value";
+        val.textContent = (positive ? "+" : "") + value.toFixed(5);
+
+        row.append(label, track, val);
+        shapContainer.appendChild(row);
+      }
+
+      $("shapEmpty").style.display = "none";
+      shapContainer.style.display = "block";
+    } else {
+      $("shapEmpty").textContent =
+        "SHAP values were not returned by the inference backend.";
+      $("shapEmpty").style.display = "block";
+      shapContainer.style.display = "none";
+    }
+
+    if (typeof gsap !== "undefined" && !reducedMotion) {
+      gsap.from(".shap-row", {
+        x: -10, opacity: 0, duration: .35,
+        stagger: .035, ease: "power2.out"
+      });
+    }
+
+    $("resultContent").scrollIntoView({
+      behavior: reducedMotion ? "auto" : "smooth",
+      block: "nearest"
+    });
+  }
+
+  // ----------------------------------------------------------
+  // 6. Submit selected XML candidate to the real model
+  // ----------------------------------------------------------
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    setError("");
+
+    if (!currentOptions || !roomSelect.value || timeSelect.value === "") {
+      setError("Please select an instance, course, class, room and time option.");
+      return;
+    }
+
+    const payload = {
+      instance_id: instanceSelect.value,
+      course_id: courseSelect.value,
+      class_id: classSelect.value,
+      room_id: roomSelect.value,
+      time_option_id: Number(timeSelect.value)
+    };
+
+    button.disabled = true;
+    button.textContent = "Evaluating candidate...";
+
+    try {
+      const data = await api("/api/predict-selected", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      console.log("SELECTED XML CANDIDATE:", payload);
+      console.log("MODEL RESPONSE:", data);
+
+      renderPrediction(data);
+
+    } catch (error) {
+      console.error(error);
+      setError("Prediction failed: " + error.message);
+    } finally {
+      button.textContent = "Evaluate timetable suitability  →";
+      updatePredictButton();
+    }
+  });
+
+  // ----------------------------------------------------------
+  // 7. Load the previously verified LUMS example
+  // ----------------------------------------------------------
+  $("exampleButton").addEventListener("click", async () => {
+    setError("");
+
+    try {
+      const findAndSelect = (select, value) => {
+        const option = [...select.options].find(
+          x => x.value === String(value)
+        );
+
+        if (!option) {
+          throw new Error(`Example value ${value} was not found.`);
+        }
+
+        select.value = String(value);
+      };
+
+      findAndSelect(instanceSelect, "lums-sum17");
+      await loadCourses();
+
+      findAndSelect(courseSelect, "1");
+      await loadClasses();
+
+      findAndSelect(classSelect, "1");
+      await loadClassOptions();
+
+      findAndSelect(roomSelect, "1");
+      findAndSelect(timeSelect, "0");
+
+      updateSelectionDetails();
+      updatePredictButton();
+
+      setError("Verified LUMS example loaded. Click Evaluate timetable suitability.");
+
+    } catch (error) {
+      setError("Could not load example: " + error.message);
+    }
+  });
+
+  // Start the application.
+  loadInstances();
+})();
+</script>
+
+
+</body>
+</html>

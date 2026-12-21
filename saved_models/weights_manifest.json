@@ -1,0 +1,32 @@
+{
+  "model_name": "Dual-Branch Attention Residual Network",
+  "architecture_class": "ProposedTimetableNet",
+  "framework": "PyTorch",
+  "selected_variant": "D_standard_bce",
+  "checkpoint": "proposed/best_model.pt",
+  "checkpoint_sha256": "c1e1b887f0c0dbe338be48d0d903f2b914871dba213b39448a3902334d04a771",
+  "parameter_count": 32505,
+  "input_dimension": 13,
+  "feature_columns": [
+    "start_slot",
+    "duration",
+    "class_limit",
+    "room_capacity",
+    "time_penalty",
+    "room_penalty",
+    "day_0",
+    "day_1",
+    "day_2",
+    "day_3",
+    "day_4",
+    "day_5",
+    "day_6"
+  ],
+  "best_epoch": 27,
+  "best_validation_loss": 0.37360165962741176,
+  "loss": "BCEWithLogitsLoss",
+  "preprocessor": "preprocessors/standard_scaler.pkl",
+  "inference_config": "preprocessors/inference_config.json",
+  "shap_background": "preprocessors/shap_background_scaled.npy",
+  "shap_background_samples": 100
+}

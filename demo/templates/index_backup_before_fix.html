@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIC380 — Intelligent Timetable AI</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+
+<style>
+:root {
+  --paper: #faf9f6;
+  --white: #ffffff;
+  --ink: #24251f;
+  --muted: #85847b;
+  --line: #e9e6df;
+  --gold: #ad8b56;
+  --gold-light: #f3eee4;
+  --green: #367b60;
+  --green-bg: #edf5ef;
+  --red: #a94d4d;
+  --red-bg: #f9eeee;
+  --shadow: 0 12px 40px rgba(45,40,30,.045);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select { font: inherit; }
+
+button { cursor: pointer; }
+
+.topbar {
+  height: 76px;
+  padding: 0 6%;
+  background: rgba(250,249,246,.94);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(14px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.brand-mark {
+  width: 35px;
+  height: 35px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+}
+
+.brand-name {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.brand-sub {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 3px;
+  letter-spacing: 1px;
+}
+
+.top-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--green);
+  letter-spacing: .4px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  background: #60a17c;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #e6f0e8;
+}
+
+.container {
+  max-width: 1190px;
+  margin: auto;
+  padding: 66px 25px 90px;
+}
+
+.hero {
+  max-width: 720px;
+  margin-bottom: 45px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.3px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(38px, 5vw, 57px);
+  line-height: 1.12;
+  letter-spacing: -1.6px;
+  margin: 17px 0;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 620px;
+}
+
+.hero-rule {
+  width: 55px;
+  height: 2px;
+  background: var(--gold);
+  margin-top: 26px;
+}
+
+.workflow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--line);
+  background: var(--white);
+  margin-bottom: 30px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.workflow-item {
+  padding: 19px 23px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.workflow-item + .workflow-item {
+  border-left: 1px solid var(--line);
+}
+
+.workflow-number {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: 23px;
+}
+
+.workflow-title {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.workflow-desc {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  box-shadow: var(--shadow);
+}
+
+.panel-head {
+  padding: 25px 27px 20px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.panel-head h2 {
+  font-size: 21px;
+  margin: 0;
+}
+
+.panel-head p {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 7px 0 0;
+}
+
+.step-tag {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--gold);
+  border: 1px solid #e9dfcd;
+  background: #fcfaf6;
+  padding: 7px 10px;
+  border-radius: 30px;
+  white-space: nowrap;
+}
+
+.form-body { padding: 25px 27px 28px; }
+
+.section-label {
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin: 0 0 17px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 21px 17px;
+}
+
+.field { min-width: 0; }
+
+.field-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.help {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid #d8d2c6;
+  color: #9b8c72;
+  font-size: 10px;
+  cursor: help;
+  flex-shrink: 0;
+}
+
+.help-text {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  z-index: 20;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(5px);
+  width: 220px;
+  padding: 12px 13px;
+  background: #292a25;
+  color: white;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+  transition: .2s;
+  pointer-events: none;
+  box-shadow: 0 8px 25px rgba(0,0,0,.14);
+}
+
+.help:hover .help-text,
+.help:focus .help-text {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+input, select {
+  width: 100%;
+  height: 45px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  outline: none;
+  color: var(--ink);
+  background: #fdfdfc;
+  font-size: 13px;
+  transition: border .2s, box-shadow .2s, background .2s;
+}
+
+input:focus, select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(173,139,86,.1);
+  background: white;
+}
+
+.field-hint {
+  font-size: 10px;
+  color: #aaa69c;
+  margin-top: 7px;
+  line-height: 1.5;
+}
+
+.full { grid-column: 1 / -1; }
+
+.feature-note {
+  background: #faf8f3;
+  border: 1px solid #eee8dc;
+  border-radius: 8px;
+  padding: 13px 15px;
+  color: #777267;
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 22px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 23px;
+}
+
+.primary-btn {
+  flex: 1;
+  height: 49px;
+  border: 0;
+  border-radius: 7px;
+  background: #272923;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background .25s, transform .25s;
+}
+
+.primary-btn:hover {
+  background: #47483e;
+  transform: translateY(-2px);
+}
+
+.primary-btn:disabled {
+  opacity: .55;
+  cursor: wait;
+  transform: none;
+}
+
+.secondary-btn {
+  padding: 0 17px;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 7px;
+  font-size: 11px;
+  color: #777267;
+}
+
+.result-panel { min-height: 510px; }
+
+.result-content { padding: 28px; }
+
+.empty-state {
+  min-height: 370px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+}
+
+.empty-icon {
+  width: 66px;
+  height: 66px;
+  border: 1px solid #e9dfcd;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: 30px;
+  margin-bottom: 22px;
+}
+
+.empty-state h3 { font-size: 23px; margin: 0 0 10px; }
+.empty-state p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 270px;
+}
+
+.result-label {
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.prediction {
+  display: inline-flex;
+  padding: 9px 14px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 13px 0 24px;
+}
+
+.prediction.suitable { background: var(--green-bg); color: var(--green); }
+.prediction.unsuitable { background: var(--red-bg); color: var(--red); }
+
+.prob-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 51px;
+  letter-spacing: -1px;
+  margin: 7px 0;
+}
+
+.prob-caption { color: var(--muted); font-size: 11px; }
+
+.progress {
+  height: 7px;
+  border-radius: 20px;
+  background: #eeece7;
+  overflow: hidden;
+  margin: 18px 0 9px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--gold);
+  border-radius: 20px;
+}
+
+.prob-row {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.result-description {
+  padding: 16px;
+  background: #faf9f6;
+  border-radius: 8px;
+  margin-top: 25px;
+  font-size: 11px;
+  line-height: 1.8;
+  color: #716f66;
+}
+
+.result-meta {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-top: 23px;
+}
+
+.meta-value { font-size: 14px; font-weight: 700; margin-top: 6px; }
+
+.extra-panel { margin-top: 24px; }
+
+.extra-body { padding: 24px 27px; }
+
+.extra-body p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.shap-row {
+  display: grid;
+  grid-template-columns: 120px 1fr 85px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0eee9;
+  font-size: 10px;
+}
+
+.shap-name { font-weight: 600; }
+
+.shap-track {
+  height: 5px;
+  background: #f0eee9;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.shap-fill { height: 100%; border-radius: 20px; }
+.shap-fill.positive { background: #579b79; }
+.shap-fill.negative { background: #c77b70; }
+
+.shap-value { text-align: right; font-variant-numeric: tabular-nums; }
+
+.explanation-legend {
+  display: flex;
+  gap: 18px;
+  margin: 16px 0 0;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+#error {
+  color: var(--red);
+  font-size: 11px;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  text-align: center;
+  padding: 27px 15px;
+  color: #a09b90;
+  font-size: 10px;
+  letter-spacing: .7px;
+}
+
+@media(max-width:850px) {
+  .layout { grid-template-columns: 1fr; }
+  .container { padding-top: 42px; }
+}
+
+@media(max-width:570px) {
+  .topbar { padding: 0 18px; }
+  .container { padding: 35px 13px 55px; }
+  .fields { grid-template-columns: 1fr; }
+  .workflow { grid-template-columns: 1fr; }
+  .workflow-item + .workflow-item {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .panel-head, .form-body, .result-content, .extra-body {
+    padding-left: 19px;
+    padding-right: 19px;
+  }
+  .shap-row { grid-template-columns: 90px 1fr 70px; gap: 8px; }
+  h1 { font-size: 39px; }
+  .actions { flex-direction: column; }
+  .primary-btn, .secondary-btn { height: 45px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto !important; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">A</div>
+    <div>
+      <div class="brand-name">AIC380 / INTELLIGENCE</div>
+      <div class="brand-sub">UNIVERSITY TIMETABLING RESEARCH</div>
+    </div>
+  </div>
+  <div class="top-status">
+    <span class="status-dot"></span>
+    MODEL INTERFACE
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="eyebrow">ASSIGNMENT 04 · DEEP LEARNING</div>
+    <h1>Intelligence for a<br>better timetable.</h1>
+    <p>
+      Explore how a trained neural network evaluates a proposed class
+      and time-slot assignment. Configure a candidate, run the model,
+      and discover which input features influenced its prediction.
+    </p>
+    <div class="hero-rule"></div>
+  </section>
+
+  <section class="workflow">
+    <div class="workflow-item">
+      <div class="workflow-number">01</div>
+      <div>
+        <div class="workflow-title">Configure</div>
+        <div class="workflow-desc">Define a candidate placement</div>
+      </div>
+    </div>
+    <div class="workflow-item">
+      <div class="workflow-number">02</div>
+      <div>
+        <div class="workflow-title">Evaluate</div>
+        <div class="workflow-desc">Run the trained neural network</div>
+      </div>
+    </div>
+    <div class="workflow-item">
+      <div class="workflow-number">03</div>
+      <div>
+        <div class="workflow-title">Understand</div>
+        <div class="workflow-desc">Explore prediction explanations</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="layout">
+
+    <section class="panel input-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Candidate configuration</h2>
+          <p>Provide the features for one proposed placement.</p>
+        </div>
+        <span class="step-tag">INPUT / 13 FEATURES</span>
+      </div>
+
+      <div class="form-body">
+        <form id="predictionForm">
+
+          <div class="section-label">01 — Scheduling information</div>
+
+          <div class="fields">
+
+            <div class="field">
+              <label class="field-label">
+                Start slot
+                <span class="help" tabindex="0" aria-label="Start slot help">?
+                  <span class="help-text">
+                    The starting time-slot value used in the training dataset.
+                    Enter a value using the same slot representation as the dataset.
+                  </span>
+                </span>
+              </label>
+              <input name="start_slot" type="number" step="any" value="2" required>
+              <div class="field-hint">Starting position of the class.</div>
+            </div>
+
+            <div class="field">
+              <label class="field-label">
+                Duration
+                <span class="help" tabindex="0">?
+                  <span class="help-text">
+                    Duration of the candidate class, represented in the
+                    same units used when engineering the dataset.
+                  </span>
+                </span>
+              </label>
+              <input name="duration" type="number" min="0" step="any" value="2" required>
+              <div class="field-hint">Length of the scheduled class.</div>
+            </div>
+
+            <div class="field">
+              <label class="field-label">
+                Class limit
+                <span class="help" tabindex="0">?
+                  <span class="help-text">
+                    Maximum permitted enrollment capacity for this class.
+                    This is not the actual number of enrolled students.
+                  </span>
+                </span>
+              </label>
+              <input name="class_limit" type="number" min="0" step="any" value="40" required>
+              <div class="field-hint">Maximum class enrollment limit.</div>
+            </div>
+
+            <div class="field">
+              <label class="field-label">
+                Room capacity
+                <span class="help" tabindex="0">?
+                  <span class="help-text">
+                    Maximum capacity of the proposed classroom,
+                    represented as a numeric feature.
+                  </span>
+                </span>
+              </label>
+              <input name="room_capacity" type="number" min="0" step="any" value="50" required>
+              <div class="field-hint">Capacity of the selected room.</div>
+            </div>
+
+          </div>
+
+          <div class="section-label" style="margin-top:30px">
+            02 — Engineered penalty features
+          </div>
+
+          <div class="fields">
+
+            <div class="field">
+              <label class="field-label">
+                Time penalty
+                <span class="help" tabindex="0">?
+                  <span class="help-text">
+                    Engineered time-related feature generated by the
+                    dataset preparation pipeline. Use values consistent
+                    with the training data.
+                  </span>
+                </span>
+              </label>
+              <input name="time_penalty" type="number" step="any" value="0" required>
+              <div class="field-hint">Dataset-derived time penalty.</div>
+            </div>
+
+            <div class="field">
+              <label class="field-label">
+                Room penalty
+                <span class="help" tabindex="0">?
+                  <span class="help-text">
+                    Engineered room-related feature generated during
+                    dataset preparation. It is not a manually measured
+                    room-conflict flag.
+                  </span>
+                </span>
+              </label>
+              <input name="room_penalty" type="number" step="any" value="0" required>
+              <div class="field-hint">Dataset-derived room penalty.</div>
+            </div>
+
+            <div class="field full">
+              <label class="field-label">
+                Day of the week
+                <span class="help" tabindex="0">?
+                  <span class="help-text">
+                    Select one day. The interface converts your selection
+                    into seven binary day features, with one selected
+                    indicator set to 1 and the others set to 0.
+                  </span>
+                </span>
+              </label>
+              <select id="day">
+                <option value="0">Day 0</option>
+                <option value="1">Day 1</option>
+                <option value="2">Day 2</option>
+                <option value="3">Day 3</option>
+                <option value="4">Day 4</option>
+                <option value="5">Day 5</option>
+                <option value="6">Day 6</option>
+              </select>
+              <div class="field-hint">One selected day is encoded as seven binary features.</div>
+            </div>
+
+          </div>
+
+          <div class="feature-note">
+            <strong>Feature engineering note</strong><br>
+            Your model receives 13 numerical features. The six values
+            above plus seven day indicators. The interface performs
+            the day encoding automatically.
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="predictButton" class="primary-btn">
+              Evaluate candidate &nbsp; →
+            </button>
+            <button type="button" id="exampleButton" class="secondary-btn">
+              Reset example
+            </button>
+          </div>
+
+          <div id="error" role="alert"></div>
+
+        </form>
+      </div>
+    </section>
+
+    <section class="panel result-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Model assessment</h2>
+          <p>Prediction generated by your trained checkpoint.</p>
+        </div>
+        <span class="step-tag">LIVE OUTPUT</span>
+      </div>
+
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">✳</div>
+        <h3>Awaiting a candidate</h3>
+        <p>
+          Configure the scheduling information and run the model.
+          Your prediction will appear here.
+        </p>
+      </div>
+
+      <div id="resultContent" class="result-content" style="display:none">
+
+        <div class="result-label">PREDICTED CLASS</div>
+        <div id="prediction" class="prediction">—</div>
+
+        <div class="result-label">SUITABILITY PROBABILITY</div>
+        <div id="probability" class="prob-number">—</div>
+        <div class="prob-caption">Model-estimated probability of suitability</div>
+
+        <div class="progress">
+          <div id="probabilityBar" class="progress-fill"></div>
+        </div>
+
+        <div class="prob-row">
+          <span>0% · Unsuitable</span>
+          <span>100% · Suitable</span>
+        </div>
+
+        <div class="result-description" id="interpretation"></div>
+
+        <div class="result-meta">
+          <div>
+            <div class="result-label">UNSUITABLE PROBABILITY</div>
+            <div class="meta-value" id="unsuitable">—</div>
+          </div>
+          <div>
+            <div class="result-label">INFERENCE LATENCY</div>
+            <div class="meta-value" id="latency">—</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <section class="panel extra-panel" id="explanationPanel">
+    <div class="panel-head">
+      <div>
+        <h2>Understanding the prediction</h2>
+        <p>Feature-level explanation generated by SHAP.</p>
+      </div>
+      <span class="step-tag">EXPLAINABILITY</span>
+    </div>
+
+    <div class="extra-body">
+      <div id="shapEmpty">
+        <p>
+          Feature contributions will appear after you run a prediction.
+          This helps us inspect how the trained model responds to each input.
+        </p>
+      </div>
+      <div id="shapResults" style="display:none"></div>
+      <div class="explanation-legend">
+        <span><i class="legend-dot" style="background:#579b79"></i>Positive contribution</span>
+        <span><i class="legend-dot" style="background:#c77b70"></i>Negative contribution</span>
+      </div>
+      <p class="field-hint">
+        SHAP values describe contributions relative to the explainer's
+        background reference. They are not causal effects or direct
+        percentage-point changes in probability.
+      </p>
+    </div>
+  </section>
+
+  <section class="panel extra-panel">
+    <div class="extra-body">
+      <div class="eyebrow">ABOUT THIS RESEARCH</div>
+      <h2 style="font-size:25px;margin:12px 0">A learning system for timetable suitability.</h2>
+      <p>
+        The proposed Dual-Branch Attention Residual Network learns patterns
+        from engineered candidate-placement features. It was evaluated
+        alongside Standard MLP, Residual MLP, 1D-CNN and TabNet.
+      </p>
+      <p>
+        <strong>Research scope:</strong> The output predicts suitability
+        according to the two implemented conflict categories used in
+        dataset labeling: same-room temporal overlap and required
+        SameAttendees overlap. It does not establish complete global
+        timetable feasibility.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  COMSATS UNIVERSITY &nbsp; · &nbsp; AIC380 &nbsp; · &nbsp;
+  DEEP LEARNING RESEARCH DEMONSTRATION
+</footer>
+
+<script>
+const form = document.getElementById("predictionForm");
+const button = document.getElementById("predictButton");
+
+const names = [
+  "start_slot", "duration", "class_limit",
+  "room_capacity", "time_penalty", "room_penalty"
+];
+
+const reducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+function animateIn() {
+  if (typeof gsap === "undefined" || reducedMotion) return;
+
+  gsap.from(".topbar", {
+    y: -15, opacity: 0, duration: .7, ease: "power3.out"
+  });
+
+  gsap.from(".hero > *", {
+    y: 22, opacity: 0, duration: .8,
+    stagger: .12, delay: .1, ease: "power3.out"
+  });
+
+  gsap.from(".workflow-item", {
+    y: 15, opacity: 0, duration: .65,
+    stagger: .1, delay: .35, ease: "power3.out"
+  });
+
+  gsap.from(".panel", {
+    y: 22, opacity: 0, duration: .75,
+    stagger: .12, delay: .5, ease: "power3.out"
+  });
+}
+
+animateIn();
+
+document.querySelectorAll(".primary-btn,.secondary-btn").forEach(btn => {
+  btn.addEventListener("mouseenter", () => {
+    if (typeof gsap !== "undefined" && !reducedMotion) {
+      gsap.to(btn, { y: -2, duration: .2 });
+    }
+  });
+  btn.addEventListener("mouseleave", () => {
+    if (typeof gsap !== "undefined" && !reducedMotion) {
+      gsap.to(btn, { y: 0, duration: .2 });
+    }
+  });
+});
+
+
+document.getElementById("exampleButton").addEventListener("click", () => {
+    const example = {
+        start_slot: 96,
+        duration: 22,
+        class_limit: 10,
+        room_capacity: 58,
+        time_penalty: 0,
+        room_penalty: 4
+    };
+
+    for (const [key, value] of Object.entries(example)) {
+        form.elements[key].value = value;
+    }
+
+    document.getElementById("day").value = "0";
+
+    document.getElementById("error").textContent =
+        "Real dataset example loaded. Run the trained model.";
+});
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  button.disabled = true;
+  button.textContent = "Processing candidate...";
+  document.getElementById("error").textContent = "";
+
+  try {
+    const input = {};
+
+    for (const name of names) {
+      const value = Number(form.elements[name].value);
+      if (!Number.isFinite(value)) {
+        throw new Error("Please enter a valid number for " + name);
+      }
+      input[name] = value;
+    }
+
+    const selectedDay = Number(document.getElementById("day").value);
+
+    for (let i = 0; i < 7; i++) {
+      input["day_" + i] = i === selectedDay ? 1 : 0;
+    }
+
+    const response = await fetch(new URL("api/predict", window.location.href).href, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(input)
+    });
+
+    const data = await response.json();
+    console.log("MODEL API RESPONSE:", data);
+console.log("MODEL INPUT:", input);
+console.log("PREDICTION:", data.prediction);
+console.log("PROBABILITY:", data.suitable_probability);
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "The prediction request failed.");
+    }
+
+    const probability = Number(data.suitable_probability);
+    const unsuitable = Number(data.unsuitable_probability);
+
+    if (
+      !Number.isFinite(probability) ||
+      probability < 0 || probability > 1 ||
+      !Number.isFinite(unsuitable)
+    ) {
+      throw new Error("Invalid prediction returned by the model.");
+    }
+
+    const isSuitable = Number(data.prediction) === 1;
+    const percent = probability * 100;
+
+    document.getElementById("emptyState").style.display = "none";
+    document.getElementById("resultContent").style.display = "block";
+
+    const prediction = document.getElementById("prediction");
+    prediction.textContent = data.prediction_label;
+    prediction.className = "prediction " +
+      (isSuitable ? "suitable" : "unsuitable");
+
+    document.getElementById("probability").textContent =
+      percent.toFixed(2) + "%";
+
+    document.getElementById("unsuitable").textContent =
+      (unsuitable * 100).toFixed(2) + "%";
+
+document.getElementById("latency").textContent =
+    Number.isFinite(Number(data.latency_ms))
+        ? Number(data.latency_ms).toFixed(2) + " ms"
+        : "Not measured";
+
+    document.getElementById("interpretation").textContent =
+      isSuitable
+        ? "The trained model classified this candidate as Suitable under the patterns learned from the training dataset. This is a model prediction, not a guarantee of complete timetable feasibility."
+        : "The trained model classified this candidate as Unsuitable under the patterns learned from the training dataset. Review the feature explanation below to inspect the model's response.";
+
+    const bar = document.getElementById("probabilityBar");
+
+    if (typeof gsap !== "undefined" && !reducedMotion) {
+      gsap.fromTo(bar,
+        { width: "0%" },
+        { width: percent + "%", duration: 1.1, ease: "power3.out" }
+      );
+
+      gsap.fromTo("#resultContent",
+        { opacity: 0, y: 15 },
+        { opacity: 1, y: 0, duration: .55, ease: "power2.out" }
+      );
+    } else {
+      bar.style.width = percent + "%";
+    }
+
+    const shap = data.feature_shap_values || {};
+    const entries = Object.entries(shap)
+      .map(([name, value]) => [name, Number(value)])
+      .filter(([, value]) => Number.isFinite(value))
+      .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+
+    const shapContainer = document.getElementById("shapResults");
+    shapContainer.innerHTML = "";
+
+    if (entries.length) {
+      const max = Math.max(...entries.map(x => Math.abs(x[1])), 1e-12);
+
+      for (const [name, value] of entries) {
+        const positive = value >= 0;
+        const row = document.createElement("div");
+        row.className = "shap-row";
+
+        const label = document.createElement("div");
+        label.className = "shap-name";
+        label.textContent = name;
+
+        const track = document.createElement("div");
+        track.className = "shap-track";
+
+        const fill = document.createElement("div");
+        fill.className = "shap-fill " +
+          (positive ? "positive" : "negative");
+        fill.style.width = (Math.abs(value) / max * 100) + "%";
+
+        track.appendChild(fill);
+
+        const val = document.createElement("div");
+        val.className = "shap-value";
+        val.textContent = (positive ? "+" : "") + value.toFixed(5);
+
+        row.append(label, track, val);
+        shapContainer.appendChild(row);
+      }
+
+      document.getElementById("shapEmpty").style.display = "none";
+      shapContainer.style.display = "block";
+    } else {
+      document.getElementById("shapEmpty").textContent =
+        "SHAP values were not returned by the inference backend.";
+      document.getElementById("shapEmpty").style.display = "block";
+      shapContainer.style.display = "none";
+    }
+
+    if (typeof gsap !== "undefined" && !reducedMotion) {
+      gsap.from(".shap-row", {
+        x: -10, opacity: 0, duration: .35, stagger: .035,
+        ease: "power2.out"
+      });
+    }
+
+    document.getElementById("resultContent").scrollIntoView({
+      behavior: reducedMotion ? "auto" : "smooth",
+      block: "nearest"
+    });
+
+  } catch (error) {
+    document.getElementById("error").textContent = error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Evaluate candidate  →";
+  }
+});
+</script>
+
+</body>
+</html>

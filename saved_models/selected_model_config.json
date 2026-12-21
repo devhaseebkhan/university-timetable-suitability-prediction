@@ -1,0 +1,14 @@
+{
+  "model": "Dual-Branch Attention Residual Network",
+  "architecture": "ProposedTimetableNet",
+  "checkpoint": "saved_models/proposed/best_model.pt",
+  "selected_variant": "D_standard_bce",
+  "loss": "BCEWithLogitsLoss",
+  "best_epoch": 27,
+  "best_validation_loss": 0.37360165962741176,
+  "parameters": 32505,
+  "input_features": 13,
+  "seed": 42,
+  "selection_basis": "Validation performance",
+  "inference_framework": "PyTorch"
+}

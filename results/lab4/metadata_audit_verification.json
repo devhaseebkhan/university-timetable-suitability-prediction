@@ -1,0 +1,11 @@
+{
+  "metadata_source": "datasets/combined_candidates_engineered.csv",
+  "feature_rows_verified": true,
+  "labels_verified": true,
+  "test_prediction_order_verified": true,
+  "test_samples": 3749,
+  "per_instance_metrics_generated": true,
+  "five_failure_cases_generated": 5,
+  "failure_case_selection": "Five highest-confidence incorrect proposed-model predictions",
+  "diagnostic_notes_are_hypotheses": true
+}

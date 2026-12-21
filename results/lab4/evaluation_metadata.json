@@ -1,0 +1,9 @@
+{
+  "test_samples": 3749,
+  "test_indices_file": "splits/grouped_split_v1.npz",
+  "threshold": 0.5,
+  "device": "cpu",
+  "latency_method": "Median batch-one model forward latency; preprocessing excluded.",
+  "selected_proposed_variant": "D_standard_bce",
+  "proposed_checkpoint": "saved_models/proposed/best_model.pt"
+}

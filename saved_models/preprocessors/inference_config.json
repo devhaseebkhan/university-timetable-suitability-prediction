@@ -1,0 +1,30 @@
+{
+  "feature_columns": [
+    "start_slot",
+    "duration",
+    "class_limit",
+    "room_capacity",
+    "time_penalty",
+    "room_penalty",
+    "day_0",
+    "day_1",
+    "day_2",
+    "day_3",
+    "day_4",
+    "day_5",
+    "day_6"
+  ],
+  "input_dimension": 13,
+  "target_labels": {
+    "0": "Unsuitable",
+    "1": "Suitable"
+  },
+  "decision_threshold": 0.5,
+  "preprocessor": "standard_scaler.pkl",
+  "shap_background": "shap_background_scaled.npy",
+  "shap_background_samples": 100,
+  "shap_background_source": "Training split only",
+  "selected_model": "Dual-Branch Attention Residual Network",
+  "selected_variant": "D_standard_bce",
+  "loss": "BCEWithLogitsLoss"
+}
